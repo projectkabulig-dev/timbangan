@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timbangan ng Numero | Project KABULIG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1e2a4a;
+    --navy-deep:#142038;
+    --gold:#e0a93e;
+    --gold-light:#f3cf7e;
+    --coral:#ff6f59;
+    --sky:#4ea8de;
+    --teal:#2a9d8f;
+    --cream:#fdf6e8;
+    --wood:#8b5a2b;
+    --wood-dark:#6b4423;
+    --ink:#23314f;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Nunito',sans-serif;
+    background:linear-gradient(180deg,var(--cream) 0%,#fbeec9 100%);
+    color:var(--ink);
+    min-height:100vh;
+    padding:14px;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  [hidden]{display:none !important;}
+
+  header{
+    text-align:center;
+    margin-bottom:14px;
+  }
+  header h1{
+    font-family:'Baloo 2',sans-serif;
+    font-size:1.9rem;
+    color:var(--navy);
+    margin:0 0 2px;
+    letter-spacing:.5px;
+  }
+  header h1 span{color:var(--gold);}
+  header p{
+    margin:0;
+    font-size:.92rem;
+    color:var(--navy);
+    opacity:.75;
+    font-weight:700;
+  }
+
+  .panel{
+    background:#fff;
+    border-radius:18px;
+    box-shadow:0 6px 18px rgba(30,42,74,.12);
+    padding:20px 18px;
+    margin-bottom:14px;
+    position:relative;
+  }
+  .back-btn{
+    position:absolute;
+    top:14px;
+    left:14px;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    border:2px solid var(--navy);
+    background:#fff;
+    color:var(--navy);
+    font-size:1.1rem;
+    font-weight:800;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:5;
+  }
+  .back-btn:active{transform:scale(.92);}
+  .home-btn{
+    position:absolute;
+    top:14px;
+    right:14px;
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    border:2px solid var(--gold);
+    background:#fff;
+    color:var(--navy);
+    font-size:1.05rem;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:5;
+  }
+  .home-btn:active{transform:scale(.92);}
+  .has-back{padding-top:58px;}
+
+  /* === HOME SCREEN === */
+  .home-emoji{font-size:3.4rem;text-align:center;margin-bottom:6px;}
+  .home-title{
+    font-family:'Baloo 2',sans-serif;
+    font-size:1.5rem;
+    color:var(--navy);
+    text-align:center;
+    margin:0 0 10px;
+  }
+  .home-blurb{
+    text-align:center;
+    font-weight:700;
+    color:var(--navy);
+    opacity:.8;
+    font-size:.96rem;
+    margin-bottom:20px;
+    line-height:1.5;
+  }
+  .home-tags{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+  }
+  .home-tag{
+    background:var(--cream);
+    border:2px solid var(--gold);
+    color:var(--navy);
+    border-radius:999px;
+    padding:5px 12px;
+    font-size:.8rem;
+    font-weight:700;
+  }
+
+  /* === LOGIN SCREEN === */
+  .field{margin-bottom:16px;}
+  .field label{
+    display:block;
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    color:var(--navy);
+    margin-bottom:6px;
+    font-size:.95rem;
+  }
+  .field select, .field input{
+    width:100%;
+    padding:11px 12px;
+    border-radius:12px;
+    border:2.5px solid #cfd6e6;
+    font-family:'Nunito',sans-serif;
+    font-size:1rem;
+    font-weight:700;
+    color:var(--navy);
+    background:#fbfcff;
+  }
+  .field select:focus, .field input:focus{
+    outline:none;
+    border-color:var(--sky);
+  }
+  .login-note{
+    font-size:.82rem;
+    color:var(--navy);
+    opacity:.65;
+    font-weight:700;
+    margin-top:-4px;
+    margin-bottom:14px;
+  }
+  .err-msg{
+    color:var(--coral);
+    font-weight:800;
+    font-size:.88rem;
+    min-height:20px;
+    margin-bottom:6px;
+  }
+
+  /* === MECHANICS SCREEN === */
+  .mech-text{
+    background:#fbf6e6;
+    border:2px dashed var(--gold);
+    border-radius:14px;
+    padding:16px;
+    font-size:1.02rem;
+    font-weight:700;
+    color:var(--navy);
+    line-height:1.55;
+    margin-bottom:16px;
+  }
+  
+  /* === generic buttons === */
+  .btn{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    font-size:.95rem;
+    padding:11px 24px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    color:#fff;
+    transition:.15s;
+  }
+  .btn:active{transform:scale(.96);}
+  .btn-check{background:var(--teal);}
+  .btn-reset{background:var(--sky);}
+  .btn-new{background:var(--gold);color:var(--navy);}
+  .btn-go{background:var(--navy);}
+  .btn-block{width:100%;display:block;text-align:center;}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+
+  /* === top bar: difficulty + stats === */
+  .topbar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .diff-group{display:flex;gap:6px;flex-wrap:wrap;}
+  .diff-btn{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:600;
+    font-size:.85rem;
+    padding:7px 14px;
+    border-radius:999px;
+    border:2px solid var(--navy);
+    background:#fff;
+    color:var(--navy);
+    cursor:pointer;
+    transition:.15s;
+  }
+  .diff-btn.active{
+    background:var(--navy);
+    color:#fff;
+  }
+  .stats{display:flex;gap:12px;flex-wrap:wrap;font-family:'Baloo 2',sans-serif;font-weight:700;color:var(--navy);font-size:.88rem;}
+  .stats b{color:var(--coral);}
+  .who-bar{
+    font-size:.8rem;
+    font-weight:700;
+    color:var(--navy);
+    opacity:.7;
+    margin-top:6px;
+  }
+
+  /* === scale stage === */
+  .stage{
+    position:relative;
+    height:330px;
+    margin:6px auto 4px;
+    max-width:560px;
+  }
+  .stand{
+    position:absolute;
+    left:50%;
+    top:0;
+    transform:translateX(-50%);
+    width:26px;
+    height:228px;
+    background:linear-gradient(90deg,var(--wood) 0%,var(--wood-dark) 50%,var(--wood) 100%);
+    border-radius:6px 6px 0 0;
+    z-index:2;
+  }
+  .stand-base{
+    position:absolute;
+    left:50%;
+    top:210px;
+    transform:translateX(-50%);
+    width:130px;
+    height:36px;
+    background:var(--wood-dark);
+    border-radius:50%;
+    box-shadow:0 4px 0 rgba(0,0,0,.1);
+    z-index:1;
+  }
+  .stand-base2{
+    position:absolute;
+    left:50%;
+    top:232px;
+    transform:translateX(-50%);
+    width:180px;
+    height:40px;
+    background:var(--wood);
+    border-radius:50%;
+    z-index:0;
+  }
+  .pivot-cap{
+    position:absolute;
+    left:50%;
+    top:-6px;
+    transform:translateX(-50%);
+    width:34px;
+    height:34px;
+    background:var(--wood-dark);
+    border-radius:50%;
+    z-index:3;
+  }
+  .beam{
+    position:absolute;
+    left:50%;
+    top:0;
+    width:380px;
+    height:18px;
+    margin-left:-190px;
+    background:linear-gradient(180deg,var(--wood) 0%,var(--wood-dark) 100%);
+    border-radius:10px;
+    transform-origin:50% 50%;
+    transition:transform .35s ease;
+    z-index:2;
+  }
+  .beam-knob{
+    position:absolute;
+    width:14px;height:14px;
+    border-radius:50%;
+    background:var(--gold);
+    top:2px;
+  }
+  .assembly{
+    position:absolute;
+    top:18px;
+    width:190px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    transition:transform .35s ease;
+  }
+  .assembly.left{left:50%;margin-left:-279px;}
+  .assembly.right{left:50%;margin-left:89px;}
+  .strings{
+    width:100%;
+    height:64px;
+    position:relative;
+  }
+  .strings svg{width:100%;height:100%;display:block;}
+  .pan{
+    width:100%;
+    min-height:88px;
+    background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%);
+    border:3px solid var(--wood-dark);
+    border-radius:0 0 60px 60px / 0 0 40px 40px;
+    display:flex;
+    flex-wrap:wrap;
+    align-content:flex-start;
+    justify-content:center;
+    gap:3px;
+    padding:8px 6px;
+    box-shadow:inset 0 6px 10px rgba(139,90,43,.25);
+  }
+  .pan .chip{
+    font-size:1.3rem;
+    line-height:1;
+  }
+  .pan-label{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    font-size:.85rem;
+    color:var(--navy);
+    margin-top:4px;
+    background:#fff;
+    border-radius:999px;
+    padding:2px 12px;
+    border:2px solid var(--navy);
+  }
+  .pan-label.match{
+    background:var(--teal);
+    color:#fff;
+    border-color:var(--teal);
+  }
+
+  /* === shelf === */
+  .shelf-title{
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    color:var(--navy);
+    font-size:1rem;
+    margin:2px 0 10px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .shelf{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    min-height:54px;
+  }
+  .item{
+    font-family:'Nunito',sans-serif;
+    font-weight:800;
+    background:#fff;
+    border:2.5px solid var(--navy);
+    border-radius:14px;
+    padding:7px 10px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    cursor:pointer;
+    user-select:none;
+    transition:.12s;
+    font-size:.92rem;
+    color:var(--navy);
+  }
+  .item:hover{transform:translateY(-2px);}
+  .item .em{font-size:1.25rem;}
+  .item .price{
+    background:var(--navy);
+    color:#fff;
+    border-radius:8px;
+    padding:1px 7px;
+    font-size:.82rem;
+  }
+  .item.state-left{border-color:var(--sky);background:#eaf6ff;}
+  .item.state-left .price{background:var(--sky);}
+  .item.state-right{border-color:var(--coral);background:#fff1ee;}
+  .item.state-right .price{background:var(--coral);}
+  .item.selected{
+    border-color:var(--gold);
+    background:#fff6e2;
+    box-shadow:0 0 0 3px var(--gold-light);
+    transform:translateY(-2px);
+  }
+  .pan{cursor:pointer;}
+  .pan.pan-target{
+    box-shadow:inset 0 6px 10px rgba(139,90,43,.25), 0 0 0 4px var(--gold);
+    animation:panPulse 1s ease-in-out infinite;
+  }
+  @keyframes panPulse{
+    0%,100%{box-shadow:inset 0 6px 10px rgba(139,90,43,.25), 0 0 0 4px var(--gold);}
+    50%{box-shadow:inset 0 6px 10px rgba(139,90,43,.25), 0 0 0 7px var(--gold-light);}
+  }
+
+  .hint{
+    font-size:.78rem;
+    color:var(--navy);
+    opacity:.65;
+    margin-top:6px;
+    font-weight:700;
+  }
+
+  .message{
+    text-align:center;
+    font-family:'Baloo 2',sans-serif;
+    font-weight:700;
+    min-height:30px;
+    font-size:1.02rem;
+    color:var(--navy);
+    margin:4px 0 10px;
+  }
+  .message.win{color:var(--teal);font-size:1.2rem;}
+  .message.warn{color:var(--coral);}
+
+  .actions{
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+
+  footer{
+    text-align:center;
+    font-size:.75rem;
+    color:var(--navy);
+    opacity:.6;
+    margin-top:10px;
+    font-weight:700;
+    line-height:1.6;
+  }
+
+  /* === summary overlay === */
+  .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(20,32,56,.55);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:16px;
+    z-index:50;
+  }
+  .summary-card{
+    background:#fff;
+    border-radius:20px;
+    max-width:380px;
+    width:100%;
+    padding:26px 24px;
+    text-align:center;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);
+  }
+  .summary-card h2{
+    font-family:'Baloo 2',sans-serif;
+    color:var(--navy);
+    margin:0 0 6px;
+    font-size:1.4rem;
+  }
+  .summary-score{
+    font-family:'Baloo 2',sans-serif;
+    font-size:2.6rem;
+    color:var(--teal);
+    font-weight:800;
+    margin:10px 0;
+  }
+  .summary-msg{
+    font-weight:700;
+    color:var(--navy);
+    margin-bottom:18px;
+    font-size:1rem;
+  }
+
+  @media (max-width:480px){
+    .stage{height:300px;}
+    .beam{width:280px;margin-left:-140px;}
+    .assembly{width:140px;}
+    .assembly.left{margin-left:-204px;}
+    .assembly.right{margin-left:64px;}
+    header h1{font-size:1.5rem;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>⚖️ Timbangan ng <span>Numero</span></h1>
+    <p>ARAL Program · Grade 1-2 Numeracy Tool</p>
+  </header>
+
+  <!-- ============ HOME SCREEN ============ -->
+  <section id="screenHome" class="panel">
+    <div class="home-emoji">⚖️</div>
+    <div class="home-title">Maligayang Pagdating!</div>
+    <div class="home-blurb">
+      Isang masayang laro sa pagbabalanse ng presyo — para sa mga mag-aaral ng Grade 1 at 2 sa ilalim ng ARAL Program.
+      Tulungan mong magkapareho ang kabuuang presyo ng kaliwa at kanan ng timbangan!
+    </div>
+    <div class="home-tags">
+      <span class="home-tag">🧮 Addition Practice</span>
+      <span class="home-tag">⚖️ Balanseng Numero</span>
+      <span class="home-tag">🏫 ARAL Grade 1-2</span>
+    </div>
+    <button class="btn btn-go btn-block" id="btnHomeStart">Magsimula ➡️</button>
+  </section>
+
+  <!-- ============ LOGIN SCREEN ============ -->
+  <section id="screenLogin" class="panel has-back" hidden>
+    <button class="back-btn" id="backFromLogin">⬅</button>
+    <button class="home-btn" id="homeFromLogin" title="Bumalik sa Home">🏠</button>
+    <div class="field">
+      <label for="inpDistrict">🏫 Pumili ng District</label>
+      <select id="inpDistrict">
+        <option value="" disabled selected>-- Pumili ng District --</option>
+        <option>Alcantara</option>
+        <option>Banton</option>
+        <option>Corcuera</option>
+        <option>Concepcion</option>
+        <option>Looc</option>
+        <option>San Fernando</option>
+        <option>Cajidiocan-Magdiwang</option>
+        <option>Romblon</option>
+        <option>San Andres</option>
+        <option>Odiongan North</option>
+        <option>Odiongan South</option>
+        <option>San Agustin-Santa Maria-Calatrava</option>
+        <option>San Jose-Santa Fe</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="inpSchool">📝 Pangalan ng Paaralan</label>
+      <input type="text" id="inpSchool" placeholder="hal. Romblon Central Elementary School">
+    </div>
+    <div class="err-msg" id="loginErr"></div>
+    <button class="btn btn-go btn-block" id="btnLoginProceed">Magpatuloy ➡️</button>
+    <div class="login-note">Kada log-in, magbabago ang mga bilang na gagamitin sa laro.</div>
+  </section>
+
+  <!-- ============ MECHANICS SCREEN ============ -->
+  <section id="screenMechanics" class="panel has-back" hidden>
+    <button class="back-btn" id="backFromMechanics">⬅</button>
+    <button class="home-btn" id="homeFromMechanics" title="Bumalik sa Home">🏠</button>
+    <h2 style="font-family:'Baloo 2',sans-serif;color:var(--navy);margin-top:0;">📋 Paano Laruin?</h2>
+    <div class="mech-text" id="mechText"></div>
+    <button class="btn btn-go btn-block" id="btnStartGame">🎮 Tuloy sa Laro</button>
+  </section>
+
+  <!-- ============ GAME SCREEN ============ -->
+  <section id="screenGame" hidden>
+    <div class="panel topbar has-back">
+      <button class="back-btn" id="backFromGame">⬅</button>
+      <button class="home-btn" id="homeFromGame" title="Bumalik sa Home">🏠</button>
+      <div class="diff-group" id="diffGroup">
+        <button class="diff-btn" data-d="easy">🟢 Madali</button>
+        <button class="diff-btn" data-d="medium">🟡 Katamtaman</button>
+        <button class="diff-btn" data-d="hard">🔴 Mahirap</button>
+      </div>
+      <div class="stats">
+        <span>Round <b id="roundNo">1</b></span>
+        <span>Subok <b id="triesNo">0</b>/10</span>
+        <span>Tama <b id="correctNo">0</b></span>
+        <span>Puntos <b id="scoreNo">0</b></span>
+      </div>
+    </div>
+    <div class="who-bar" id="whoBar"></div>
+
+    <div class="panel">
+      <div class="stage" id="stage">
+        <div class="stand-base2"></div>
+        <div class="stand-base"></div>
+        <div class="stand"></div>
+        <div class="pivot-cap"></div>
+        <div class="beam" id="beam">
+          <div class="beam-knob" style="left:6px;"></div>
+          <div class="beam-knob" style="right:6px;"></div>
+        </div>
+        <div class="assembly left" id="assemblyLeft">
+          <div class="strings"><svg viewBox="0 0 100 64" preserveAspectRatio="none">
+            <line x1="50" y1="0" x2="20" y2="64" stroke="#bba16b" stroke-width="2"/>
+            <line x1="50" y1="0" x2="80" y2="64" stroke="#bba16b" stroke-width="2"/>
+          </svg></div>
+          <div class="pan" id="panLeft"></div>
+          <div class="pan-label" id="labelLeft">Kaliwa: ₱0</div>
+        </div>
+        <div class="assembly right" id="assemblyRight">
+          <div class="strings"><svg viewBox="0 0 100 64" preserveAspectRatio="none">
+            <line x1="50" y1="0" x2="20" y2="64" stroke="#bba16b" stroke-width="2"/>
+            <line x1="50" y1="0" x2="80" y2="64" stroke="#bba16b" stroke-width="2"/>
+          </svg></div>
+          <div class="pan" id="panRight"></div>
+          <div class="pan-label" id="labelRight">Kanan: ₱0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="shelf-title">🧺 Paninda — pindutin ang item, tapos pindutin ang Kaliwa o Kanang bandeha</div>
+      <div class="shelf" id="shelf"></div>
+      <div class="hint">Tip: Pindutin ang paninda para piliin ito, tapos pindutin ang bandeha kung saan mo gustong ilagay. Pindutin ang nasa bandeha na para matanggal at ibalik sa shelf.</div>
+    </div>
+
+    <div class="message" id="message">Pindutin ang mga item para simulan ang round!</div>
+    <div class="actions">
+      <button class="btn btn-check" id="btnCheck">✅ Suriin ang Timbangan</button>
+      <button class="btn btn-reset" id="btnReset">↺ Ayusin Ulit</button>
+      <button class="btn btn-new" id="btnNew">🔄 Bagong Round</button>
+    </div>
+  </section>
+
+  <footer>
+    ⚖️ Bahagi ng Project KABULIG Learning Tools · SDO Romblon · ARAL Program<br>
+    Developed by Sir Dyon — EPS I Mathematics &amp; ARAL Lead Coordinator, CID, SDO Romblon
+  </footer>
+</div>
+
+<!-- ============ SUMMARY OVERLAY ============ -->
+<div class="overlay" id="summaryOverlay" hidden>
+  <div class="summary-card">
+    <h2>📊 Summary ng Set</h2>
+    <div class="summary-score" id="summaryScore">0/10</div>
+    <div class="summary-msg" id="summaryMsg"></div>
+    <button class="btn btn-go btn-block" id="btnNextSet">Susunod na Set ➡️</button>
+  </div>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const BASE_CATALOG = [
+  {em:"🍬",name:"Kendi"},
+  {em:"🍌",name:"Saging"},
+  {em:"🍎",name:"Mansanas"},
+  {em:"🍊",name:"Dalandan"},
+  {em:"🎈",name:"Lobo"},
+  {em:"🍇",name:"Ubas"},
+  {em:"🥭",name:"Mangga"},
+  {em:"🍞",name:"Tinapay"},
+  {em:"🥚",name:"Itlog"},
+  {em:"🍕",name:"Pizza"},
+  {em:"🧁",name:"Cupcake"},
+  {em:"🍉",name:"Pakwan"},
+  {em:"🍪",name:"Cookie"},
+  {em:"🍦",name:"Ice Cream"},
+  {em:"🍔",name:"Burger"},
+  {em:"⚽",name:"Bola"},
+  {em:"📚",name:"Libro"},
+  {em:"🧸",name:"Manika"},
+];
+const PRICE_POOL = [1,2,3,3,4,4,5,5,6,7,7,8,8,9,10,10,12,15];
+
+const DIFF = {
+  easy:   {k1:[2,3], maxPrice:8},
+  medium: {k1:[3,4], maxPrice:12},
+  hard:   {k1:[4,5], maxPrice:99},
+};
+
+const MECH_TEXT = "Tingnan mo ang timbangan sa gitna. May mga paninda sa ibaba na may presyo. Pindutin muna ang paninda na gusto mong ilipat — mag-iilaw ito kapag napili. Pagkatapos, pindutin ang KALIWA o KANAN na bandeha ng timbangan para ilagay ito roon. Kung gusto mong tanggalin ang isang paninda sa bandeha, pindutin lang ito at babalik ito sa ibaba. Layunin mo: dapat magkapareho ang kabuuang presyo ng kaliwa at kanan hanggang maging tuwid ang timbangan. Kapag handa ka na, pindutin ang 'Suriin ang Timbangan'. Tandaan: dapat nasa kaliwa o kanan ang LAHAT ng paninda bago mo suriin!";
+
+const PRAISE_PHRASES = [
+  "Great job!",
+  "You did it!",
+  "Awesome work!",
+  "You're so smart!",
+  "Perfect balance!",
+  "Wow, amazing!",
+  "You're a star!",
+  "Fantastic job!",
+  "Keep it up!",
+  "You're a champion!",
+  "Way to go!",
+  "Super job!",
+  "You nailed it!",
+  "Brilliant work!",
+  "You're doing great!"
+];
+
+function pickFemaleVoice(voices){
+  return voices.find(v=>/female|samantha|zira|susan|ava|joanna/i.test(v.name)) ||
+         voices.find(v=>v.lang && v.lang.startsWith('en')) ||
+         voices[0];
+}
+
+function speakPraise(){
+  if(!('speechSynthesis' in window)) return;
+  const doSpeak = ()=>{
+    const voices = speechSynthesis.getVoices();
+    const phrase = PRAISE_PHRASES[Math.floor(Math.random()*PRAISE_PHRASES.length)];
+    const utter = new SpeechSynthesisUtterance(phrase);
+    utter.lang = 'en-US';
+    utter.rate = 1.05;
+    utter.pitch = 1.35;
+    const v = pickFemaleVoice(voices);
+    if(v) utter.voice = v;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utter);
+  };
+  const voices = speechSynthesis.getVoices();
+  if(voices.length === 0){
+    speechSynthesis.onvoiceschanged = ()=>{ doSpeak(); speechSynthesis.onvoiceschanged = null; };
+  } else {
+    doSpeak();
+  }
+}
+
+let CATALOG = [];
+let difficulty = "easy";
+let round = 1;
+let score = 0;
+let triesCount = 0;
+let correctCount = 0;
+let items = [];
+let selectedItemId = null;
+let schoolName = "";
+let districtName = "";
+
+/* ===== Google Apps Script logging ===== */
+/* PALITAN ang GAS_URL na ito ng URL ng iyong deployed Apps Script web app
+   (tingnan ang Code.gs para sa instructions). */
+const GAS_URL = "https://script.google.com/macros/s/AKfycby2-00mEpJE_vKZwmEz1GKn0zZsZI41BK-a_EXFN__INE5ECAWhMkjF5W5gpqLWpxqAWw/exec";
+
+function logLoginToSheet(school, district){
+  if(!GAS_URL || GAS_URL.indexOf("PASTE_YOUR") === 0){
+    console.warn("GAS_URL hindi pa naka-set — hindi nai-log ang login.");
+    return;
+  }
+  fetch(GAS_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify({ school: school, district: district })
+  }).catch(()=>{ /* ignore network errors silently, hindi dapat humarang sa laro */ });
+}
+
+function randInt(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+/* every login gets a freshly-shuffled price assignment */
+function initSessionCatalog(){
+  const prices = shuffle(PRICE_POOL);
+  CATALOG = BASE_CATALOG.map((it,idx)=>({em:it.em, name:it.name, price:prices[idx % prices.length]}));
+}
+
+/* ============ ROUND GENERATION ============ */
+function genRound(){
+  selectedItemId = null;
+  const cfg = DIFF[difficulty];
+  let pool = CATALOG.filter(it=>it.price<=cfg.maxPrice);
+  if(pool.length < 3) pool = CATALOG.slice();
+  const k1 = randInt(cfg.k1[0], cfg.k1[1]);
+
+  const subsetA = [];
+  for(let i=0;i<k1;i++) subsetA.push(pick(pool));
+  const sumA = subsetA.reduce((s,it)=>s+it.price,0);
+
+  const subsetB = [];
+  let remaining = sumA;
+  let guard = 0;
+  const priceOneItem = CATALOG.slice().sort((a,b)=>a.price-b.price)[0];
+  while(remaining>0 && guard<40){
+    guard++;
+    let candidates = pool.filter(it=>it.price<=remaining);
+    if(candidates.length===0){ candidates=[priceOneItem]; }
+    candidates = candidates.sort((a,b)=>b.price-a.price);
+    const biggerHalf = candidates.filter(it=>it.price >= Math.max(1, Math.floor(remaining/2)));
+    const choice = biggerHalf.length ? pick(biggerHalf) : pick(candidates);
+    subsetB.push(choice);
+    remaining -= choice.price;
+  }
+  if(remaining>0){
+    while(remaining>0){
+      const step = Math.min(remaining, priceOneItem.price);
+      subsetB.push(priceOneItem);
+      remaining -= step;
+    }
+  }
+
+  const combined = shuffle(subsetA.concat(subsetB));
+  items = combined.map((it,idx)=>({id:idx, em:it.em, name:it.name, price:it.price, state:'shelf'}));
+}
+
+function sums(){
+  let left=0,right=0,shelfCount=0;
+  items.forEach(it=>{
+    if(it.state==='left') left+=it.price;
+    else if(it.state==='right') right+=it.price;
+    else shelfCount++;
+  });
+  return {left,right,shelfCount};
+}
+
+/* ============ RENDER GAME ============ */
+function render(){
+  const shelf = document.getElementById('shelf');
+  const panLeft = document.getElementById('panLeft');
+  const panRight = document.getElementById('panRight');
+  shelf.innerHTML=''; panLeft.innerHTML=''; panRight.innerHTML='';
+
+  items.forEach(it=>{
+    if(it.state==='shelf'){
+      const d=document.createElement('div');
+      d.className='item'+(selectedItemId===it.id ? ' selected' : '');
+      d.innerHTML=`<span class="em">${it.em}</span><span>${it.name}</span><span class="price">₱${it.price}</span>`;
+      d.onclick=()=>selectShelfItem(it.id);
+      shelf.appendChild(d);
+    } else {
+      const chip=document.createElement('div');
+      chip.className='item chip state-'+it.state;
+      chip.innerHTML=`<span class="em">${it.em}</span><span class="price">₱${it.price}</span>`;
+      chip.onclick=(e)=>{ e.stopPropagation(); removeToShelf(it.id); };
+      (it.state==='left'?panLeft:panRight).appendChild(chip);
+    }
+  });
+
+  panLeft.classList.toggle('pan-target', selectedItemId!==null);
+  panRight.classList.toggle('pan-target', selectedItemId!==null);
+
+  const {left,right,shelfCount} = sums();
+  document.getElementById('labelLeft').textContent = `Kaliwa: ₱${left}`;
+  document.getElementById('labelRight').textContent = `Kanan: ₱${right}`;
+  const match = left===right && left>0 && shelfCount===0;
+  document.getElementById('labelLeft').classList.toggle('match', match);
+  document.getElementById('labelRight').classList.toggle('match', match);
+
+  updateScaleTilt(left,right);
+  updateStatsDisplay();
+}
+
+function updateStatsDisplay(){
+  document.getElementById('roundNo').textContent = round;
+  document.getElementById('triesNo').textContent = triesCount;
+  document.getElementById('correctNo').textContent = correctCount;
+  document.getElementById('scoreNo').textContent = score;
+}
+
+function selectShelfItem(id){
+  selectedItemId = (selectedItemId === id) ? null : id;
+  render();
+  setMessage(selectedItemId!==null ? '👉 Pumili na ng Kaliwa o Kanan na bandeha!' : '', '');
+}
+
+function assignSelectedTo(side){
+  if(selectedItemId===null){
+    setMessage('🧺 Pumili muna ng paninda mula sa ibaba bago pindutin ang bandeha.', 'warn');
+    return;
+  }
+  const it = items.find(i=>i.id===selectedItemId);
+  if(it){
+    it.state = side;
+    selectedItemId = null;
+    render();
+    setMessage('', '');
+  }
+}
+
+function removeToShelf(id){
+  const it = items.find(i=>i.id===id);
+  if(it){
+    it.state = 'shelf';
+    if(selectedItemId===id) selectedItemId = null;
+    render();
+    setMessage('', '');
+  }
+}
+
+
+
+function updateScaleTilt(left,right){
+  const diff = right-left;
+  let angle = 0;
+  if(diff !== 0){
+    angle = Math.sign(diff) * Math.min(22, 9 + Math.abs(diff)*1.1);
+  }
+  document.getElementById('beam').style.transform = `rotate(${angle}deg)`;
+  const R = 95;
+  const rad = angle*Math.PI/180;
+  const leftY = -R*Math.sin(rad);
+  const rightY = R*Math.sin(rad);
+  document.getElementById('assemblyLeft').style.transform = `translateY(${leftY}px)`;
+  document.getElementById('assemblyRight').style.transform = `translateY(${rightY}px)`;
+}
+
+function setMessage(text, cls){
+  const m = document.getElementById('message');
+  m.textContent = text;
+  m.className = 'message'+(cls?' '+cls:'');
+}
+
+/* ============ CHECK / TRIES / SUMMARY ============ */
+function checkBalance(){
+  const {left,right,shelfCount} = sums();
+  if(shelfCount>0){
+    setMessage('🧺 May natitira pang paninda sa shelf — ilagay muna lahat sa kaliwa o kanan!','warn');
+    return;
+  }
+  const isCorrect = (left===right && left>0);
+  triesCount += 1;
+
+  if(isCorrect){
+    correctCount += 1;
+    score += 10;
+    setMessage(`🎉 Tama! Balanse na ang Timbangan! (₱${left} = ₱${right}) +10 puntos`, 'win');
+    speakPraise();
+  } else {
+    const diff = Math.abs(left-right);
+    const heavier = left>right ? 'KALIWA' : 'KANAN';
+    setMessage(`⚖️ Hindi pa balanse. Mas mabigat ang ${heavier} ng ₱${diff}.`, 'warn');
+  }
+  updateStatsDisplay();
+  document.getElementById('btnCheck').disabled = true;
+
+  setTimeout(()=>{
+    document.getElementById('btnCheck').disabled = false;
+    if(triesCount >= 10){
+      showSummary();
+    } else {
+      round += 1;
+      genRound();
+      render();
+      setMessage('Susunod na round! Pagbalik-balikin ang mga item hanggang magbalanse.', '');
+    }
+  }, isCorrect ? 1400 : 1700);
+}
+
+function showSummary(){
+  document.getElementById('summaryScore').textContent = `${correctCount}/10`;
+  let msg;
+  if(correctCount>=8) msg = "Galing mo! Master ka na sa balanseng numero! 🌟";
+  else if(correctCount>=5) msg = "Ayos lang 'yan! Kaya mo pang mas paghusayin! 💪";
+  else msg = "Ulitin natin — kaya mo 'to! Dahan-dahan lang. 🙂";
+  document.getElementById('summaryMsg').textContent = msg;
+  document.getElementById('summaryOverlay').hidden = false;
+}
+
+function nextSet(){
+  triesCount = 0;
+  correctCount = 0;
+  round += 1;
+  document.getElementById('summaryOverlay').hidden = true;
+  genRound();
+  render();
+  setMessage('Bagong set! Simula tayo ulit.', '');
+}
+
+function resetRound(){
+  items.forEach(it=>it.state='shelf');
+  selectedItemId = null;
+  render();
+  setMessage('Naibalik sa shelf ang lahat ng paninda.', '');
+}
+
+function newRoundManual(){
+  genRound();
+  render();
+  setMessage('Bagong round! Pagbalik-balikin ang mga item hanggang magbalanse.', '');
+}
+
+/* ============ DIFFICULTY ============ */
+document.querySelectorAll('.diff-btn').forEach(btn=>{
+  btn.onclick = ()=>{
+    document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    difficulty = btn.dataset.d;
+    round = 1; score = 0; triesCount = 0; correctCount = 0;
+    newRoundManual();
+  };
+});
+
+document.getElementById('btnCheck').onclick = checkBalance;
+document.getElementById('btnReset').onclick = resetRound;
+document.getElementById('btnNew').onclick = newRoundManual;
+document.getElementById('btnNextSet').onclick = nextSet;
+document.getElementById('panLeft').onclick = ()=>assignSelectedTo('left');
+document.getElementById('panRight').onclick = ()=>assignSelectedTo('right');
+
+/* ============ SCREEN NAVIGATION ============ */
+let screenHistory = [];
+let currentScreen = 'screenHome';
+
+function showScreenRaw(id){
+  ['screenHome','screenLogin','screenMechanics','screenGame'].forEach(s=>{
+    document.getElementById(s).hidden = (s!==id);
+  });
+}
+function navigateTo(id){
+  screenHistory.push(currentScreen);
+  currentScreen = id;
+  showScreenRaw(id);
+}
+function goBack(){
+  if(screenHistory.length===0) return;
+  const prev = screenHistory.pop();
+  currentScreen = prev;
+  showScreenRaw(prev);
+}
+function goHome(){
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+  screenHistory = [];
+  currentScreen = 'screenHome';
+  showScreenRaw('screenHome');
+}
+
+document.getElementById('btnHomeStart').onclick = ()=>{
+  navigateTo('screenLogin');
+};
+document.getElementById('backFromLogin').onclick = goBack;
+document.getElementById('backFromMechanics').onclick = goBack;
+document.getElementById('backFromGame').onclick = goBack;
+document.getElementById('homeFromLogin').onclick = goHome;
+document.getElementById('homeFromMechanics').onclick = goHome;
+document.getElementById('homeFromGame').onclick = goHome;
+
+document.getElementById('btnLoginProceed').onclick = ()=>{
+  const d = document.getElementById('inpDistrict').value;
+  const s = document.getElementById('inpSchool').value.trim();
+  const err = document.getElementById('loginErr');
+  if(!d || !s){
+    err.textContent = "Punan muna ang District at Pangalan ng Paaralan.";
+    return;
+  }
+  err.textContent = "";
+  districtName = d;
+  schoolName = s;
+  logLoginToSheet(schoolName, districtName);
+  document.getElementById('mechText').textContent = MECH_TEXT;
+  navigateTo('screenMechanics');
+};
+
+document.getElementById('btnStartGame').onclick = ()=>{
+  initSessionCatalog();
+  round = 1; score = 0; triesCount = 0; correctCount = 0;
+  document.getElementById('whoBar').textContent = `🏫 ${schoolName} · District: ${districtName}`;
+  document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.diff-btn[data-d="easy"]').classList.add('active');
+  difficulty = 'easy';
+  genRound();
+  render();
+  setMessage('Pindutin ang mga item para simulan ang round!', '');
+  navigateTo('screenGame');
+};
+
+</script>
+</body>
+</html>
